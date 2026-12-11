@@ -34,15 +34,15 @@ export function FloatingWhatsAppButton() {
   const whatsappUrl = buildPublicWhatsAppLink(ownerNumber, PREFILLED_ENQUIRY_MESSAGE);
 
   const sharedClasses =
-    'group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-40 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] p-1.5 pr-1.5 sm:pr-4 text-white shadow-lg shadow-black/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#20BD5A] hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#075B32] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0';
+    'group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 inline-flex items-center rounded-full bg-[#25D366] p-1.5 text-white shadow-lg shadow-black/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#20BD5A] hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#075B32] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0';
 
   const content = (
     <>
-      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white">
-        <WhatsAppOfficialIcon className="h-6 w-6" />
-      </span>
-      <span className="hidden text-sm font-semibold tracking-wide text-white sm:inline">
+      <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold tracking-wide text-white opacity-0 transition-all duration-300 group-hover:max-w-[140px] group-hover:pl-3 group-hover:pr-1.5 group-hover:opacity-100 group-focus-visible:max-w-[140px] group-focus-visible:pl-3 group-focus-visible:pr-1.5 group-focus-visible:opacity-100">
         Enquire now
+      </span>
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white">
+        <WhatsAppOfficialIcon className="h-6 w-6" />
       </span>
     </>
   );

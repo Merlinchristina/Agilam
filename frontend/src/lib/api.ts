@@ -16,7 +16,10 @@ import type {
 import staticBootstrapJson from '../data/staticBootstrap.json';
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') || '';
-const IS_STANDALONE_STATIC = import.meta.env.PROD && !API_BASE;
+const IS_STANDALONE_STATIC =
+  import.meta.env.MODE === 'static' ||
+  import.meta.env.VITE_STANDALONE_STATIC === 'true' ||
+  (import.meta.env.PROD && !API_BASE);
 const STATIC_BOOTSTRAP = staticBootstrapJson as unknown as BootstrapData;
 
 export function resolveMediaUrl(url: string | null | undefined): string {

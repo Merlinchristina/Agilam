@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Navbar } from './Navbar';
+import { ScalingHamburgerNav } from './ScalingHamburgerNav';
 import { Footer } from './Footer';
 import { FloatingWhatsAppButton } from './FloatingWhatsAppButton';
 
@@ -25,7 +25,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFF8E5] text-[#1E3A2A]">
-      <Navbar />
+      <ScalingHamburgerNav />
       <main className="flex-1">{children}</main>
       <Footer />
       <FloatingWhatsAppButton />

@@ -49,7 +49,7 @@ export function ImageLightbox({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#075B32]/92 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#075B32]/92 p-4 backdrop-blur-sm"
           onClick={onClose}
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -68,15 +68,6 @@ export function ImageLightbox({
           aria-modal="true"
           aria-label={active.title || 'Photo preview'}
         >
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#FFF8E5]/15 text-[#FFF8E5] transition-colors hover:bg-[#FFF8E5]/25"
-            aria-label="Close preview"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
           {items.length > 1 && (
             <>
               <button
@@ -113,6 +104,14 @@ export function ImageLightbox({
             className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-2xl bg-[#FFFFFF] shadow-2xl"
           >
             <div className="relative bg-[#075B32]/5">
+              <button
+                type="button"
+                onClick={onClose}
+                className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#075B32]/85 text-[#FFF8E5] shadow-md backdrop-blur-sm transition-colors hover:bg-red-600"
+                aria-label="Close photo"
+              >
+                <X className="h-5 w-5" />
+              </button>
               <img
                 src={resolveMediaUrl(active.url)}
                 alt={active.title || 'Agilam Yoga Centre activity photograph'}
@@ -121,7 +120,7 @@ export function ImageLightbox({
                 }`}
               />
               {items.length > 1 && (
-                <span className="absolute bottom-3 right-3 rounded-full border border-[#FFD34E]/50 bg-[#075B32]/85 px-3 py-1 font-mono text-xs font-medium text-[#FFF8E5]">
+                <span className="absolute bottom-3 right-3 rounded-full bg-[#075B32]/85 px-3.5 py-1 font-mono text-sm font-medium text-[#FFF8E5]">
                   {activeIndex + 1} / {items.length}
                 </span>
               )}
