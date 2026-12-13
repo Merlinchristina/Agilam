@@ -501,7 +501,7 @@ export function HomePage() {
                     <a
                       href={founderInstagram}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex min-h-12 items-center gap-2 px-3 py-2 text-base font-semibold text-[#075B32] transition-colors hover:text-[#00843D]"
                     >
                       <Instagram className="h-5 w-5 text-[#00843D]" />
@@ -518,7 +518,7 @@ export function HomePage() {
                     <a
                       href={whatsappUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex min-h-12 items-center gap-2 px-3 py-2 text-base font-semibold text-[#075B32] transition-colors hover:text-[#00843D]"
                     >
                       <MessageCircle className="h-5 w-5 text-[#00843D]" />
@@ -752,7 +752,7 @@ export function HomePage() {
               <a
                 href={whatsappUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#FFD34E] px-8 py-3.5 text-base font-semibold text-[#075B32] shadow-sm transition-colors hover:bg-[#FFFFFF]"
               >
                 <MessageCircle className="h-5 w-5 text-[#075B32]" />

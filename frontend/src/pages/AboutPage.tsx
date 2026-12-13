@@ -248,7 +248,7 @@ export function AboutPage() {
                     <a
                       href={whatsappUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FFF8E5] px-6 py-3 text-base font-semibold text-[#075B32] transition-colors hover:bg-[#FFD34E]/60 sm:text-lg"
                     >
                       <MessageCircle className="h-5 w-5 text-[#00843D]" />
@@ -260,7 +260,7 @@ export function AboutPage() {
                     <a
                       href={instagram}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FFF8E5] px-6 py-3 text-base font-semibold text-[#075B32] transition-colors hover:bg-[#FFD34E]/60 sm:text-lg"
                     >
                       <Instagram className="h-5 w-5 text-[#00843D]" />

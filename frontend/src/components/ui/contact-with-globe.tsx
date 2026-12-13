@@ -827,7 +827,7 @@ export default function ContactWithGlobe({
       let wasBlocked = false;
       if (whatsappUrl) {
         try {
-          const opened = window.open(whatsappUrl, '_blank');
+          const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
           if (!opened || opened.closed || typeof opened.closed === 'undefined') {
             wasBlocked = true;
           } else {

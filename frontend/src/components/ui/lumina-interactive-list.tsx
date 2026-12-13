@@ -201,29 +201,28 @@ export function Component({
     let shaderMaterial: THREE.ShaderMaterial | null = null;
     const slideTextures: THREE.Texture[] = [];
 
-    const escapeHtml = (str: string) =>
-      str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-
-    const splitWordsToChars = (text: string) =>
-      text
-        .split(" ")
-        .map(
-          (word) =>
-            `<span style="display:inline-block;white-space:nowrap;">${word
-              .split("")
-              .map(
-                (ch) =>
-                  `<span class="lumina-char" style="display:inline-block;opacity:0;">${escapeHtml(
-                    ch,
-                  )}</span>`,
-              )
-              .join("")}</span>`,
-        )
-        .join(" ");
+    const renderAnimatedTitle = (containerEl: HTMLElement, text: string) => {
+      const fragment = document.createDocumentFragment();
+      const words = text.split(" ");
+      words.forEach((word, wIdx) => {
+        const wordSpan = document.createElement("span");
+        wordSpan.style.display = "inline-block";
+        wordSpan.style.whiteSpace = "nowrap";
+        for (const ch of word) {
+          const charSpan = document.createElement("span");
+          charSpan.className = "lumina-char";
+          charSpan.style.display = "inline-block";
+          charSpan.style.opacity = "0";
+          charSpan.textContent = ch;
+          wordSpan.appendChild(charSpan);
+        }
+        fragment.appendChild(wordSpan);
+        if (wIdx < words.length - 1) {
+          fragment.appendChild(document.createTextNode(" "));
+        }
+      });
+      containerEl.replaceChildren(fragment);
+    };
 
     const updateFallbackImage = (idx: number) => {
       if (fallbackImgRef.current && effectiveSlides[idx]) {
@@ -318,7 +317,7 @@ export function Component({
         if (disposed) return;
         const badgeText = slide.badge || "";
         if (badgeEl) badgeEl.textContent = badgeText;
-        titleEl.innerHTML = splitWordsToChars(slide.title);
+        renderAnimatedTitle(titleEl, slide.title);
         descEl.textContent = slide.description;
 
         const chars = titleEl.querySelectorAll(".lumina-char");
@@ -468,26 +467,51 @@ export function Component({
     const buildNavigation = () => {
       const nav = navRef.current;
       if (!nav) return;
-      nav.innerHTML = "";
+      nav.replaceChildren();
       effectiveSlides.forEach((slide, i) => {
         const item = document.createElement("button");
         item.type = "button";
         item.className = "slide-nav-item text-left focus:outline-none";
         item.dataset.slideIndex = String(i);
         item.dataset.active = i === 0 ? "true" : "false";
-        item.style.cssText = `min-width:110px;flex:0 0 auto;cursor:pointer;opacity:${
-          i === 0 ? "1" : "0.62"
-        };transition:opacity 0.25s ease;`;
+        item.style.minWidth = "110px";
+        item.style.flex = "0 0 auto";
+        item.style.cursor = "pointer";
+        item.style.opacity = i === 0 ? "1" : "0.62";
+        item.style.transition = "opacity 0.25s ease";
+
+        const progressLine = document.createElement("div");
+        progressLine.className = "slide-progress-line";
+        progressLine.style.height = "3px";
+        progressLine.style.width = "100%";
+        progressLine.style.background = "rgba(255,248,229,0.28)";
+        progressLine.style.borderRadius = "999px";
+        progressLine.style.overflow = "hidden";
+        progressLine.style.marginBottom = "6px";
+
+        const progressFill = document.createElement("div");
+        progressFill.className = "slide-progress-fill";
+        progressFill.style.height = "100%";
+        progressFill.style.width = "0%";
+        progressFill.style.background = "#FFD34E";
+        progressFill.style.transition = "width 0.1s linear, opacity 0.25s ease";
+        progressLine.appendChild(progressFill);
+
         const shortTitle =
           slide.title.length > 24 ? `${slide.title.slice(0, 23).trim()}…` : slide.title;
-        item.innerHTML = `
-          <div class="slide-progress-line" style="height:3px;width:100%;background:rgba(255,248,229,0.28);border-radius:999px;overflow:hidden;margin-bottom:6px;">
-            <div class="slide-progress-fill" style="height:100%;width:0%;background:#FFD34E;transition:width 0.1s linear, opacity 0.25s ease;"></div>
-          </div>
-          <div class="slide-nav-title" style="font-size:13px;font-weight:500;color:#FFF8E5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;">${escapeHtml(
-            shortTitle,
-          )}</div>
-        `;
+        const navTitle = document.createElement("div");
+        navTitle.className = "slide-nav-title";
+        navTitle.style.fontSize = "13px";
+        navTitle.style.fontWeight = "500";
+        navTitle.style.color = "#FFF8E5";
+        navTitle.style.whiteSpace = "nowrap";
+        navTitle.style.overflow = "hidden";
+        navTitle.style.textOverflow = "ellipsis";
+        navTitle.style.maxWidth = "140px";
+        navTitle.textContent = shortTitle;
+
+        item.appendChild(progressLine);
+        item.appendChild(navTitle);
         item.addEventListener("click", (e) => {
           e.stopPropagation();
           if (!isTransitioning && i !== currentSlideIndex) {

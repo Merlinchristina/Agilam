@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Calendar, ShieldCheck } from 'lucide-react';
 import { resolveMediaAssetUrl } from '../lib/api';
+import { sanitizeSafeHref } from '../lib/url';
 import type { HeroSlideItem, SiteSettings } from '../types';
 import { AcademyLogo } from './AcademyLogo';
 import { LotusMark, OrganicWaveSeparator } from './OrnamentMotifs';
@@ -257,8 +258,9 @@ function SlideCta({
   url: string;
   variant: 'primary' | 'secondary';
 }) {
-  if (!text.trim() || !url.trim()) return null;
-  const isExternal = url.startsWith('http://') || url.startsWith('https://');
+  const safeUrl = sanitizeSafeHref(url);
+  if (!text.trim() || !safeUrl) return null;
+  const isExternal = safeUrl.startsWith('http://') || safeUrl.startsWith('https://');
   const className =
     variant === 'primary'
       ? 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#00843D] px-7 py-3.5 text-base font-semibold tracking-wide text-[#FFFFFF] shadow-sm transition-colors duration-200 hover:bg-[#075B32]'
@@ -273,7 +275,7 @@ function SlideCta({
 
   if (isExternal) {
     return (
-      <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
+      <a href={safeUrl} target="_blank" rel="noopener noreferrer" className={className}>
         {variant === 'secondary' && icon}
         <span>{text}</span>
         {variant === 'primary' && icon}
@@ -282,7 +284,7 @@ function SlideCta({
   }
 
   return (
-    <Link to={url} className={className}>
+    <Link to={safeUrl} className={className}>
       {variant === 'secondary' && icon}
       <span>{text}</span>
       {variant === 'primary' && icon}

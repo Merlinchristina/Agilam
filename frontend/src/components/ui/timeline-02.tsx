@@ -223,7 +223,7 @@ export const Timeline = ({ items = defaultItems, className, autoPlayMs = 0 }: Ti
                       <a
                         href={activeItem.link}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="group inline-flex items-center gap-2 text-base font-semibold text-[#075B32] transition-colors hover:text-[#00843D]"
                       >
                         <span>Learn More</span>

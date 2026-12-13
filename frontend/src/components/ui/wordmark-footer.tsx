@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import { sanitizeSafeHref } from '@/lib/url';
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -55,21 +56,22 @@ function FooterLinkItem({
   iconOnly?: boolean;
   className?: string;
 }) {
+  const safeHref = sanitizeSafeHref(href, '#');
   const content = iconOnly && icon ? icon : label;
   const ariaProps = iconOnly ? { 'aria-label': label, title: label } : {};
 
-  if (href.startsWith('/')) {
+  if (safeHref.startsWith('/')) {
     return (
-      <Link to={href} className={className} {...ariaProps}>
+      <Link to={safeHref} className={className} {...ariaProps}>
         {content}
       </Link>
     );
   }
-  const isExternal = href.startsWith('http://') || href.startsWith('https://');
+  const isExternal = safeHref.startsWith('http://') || safeHref.startsWith('https://');
   return (
     <a
-      href={href}
-      {...(isExternal ? { target: '_blank', rel: 'noreferrer' } : {})}
+      href={safeHref}
+      {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className={className}
       {...ariaProps}
     >

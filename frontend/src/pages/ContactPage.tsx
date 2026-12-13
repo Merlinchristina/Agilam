@@ -93,7 +93,7 @@ export function ContactPage() {
             <a
               href={mapsDirectionsUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#00843D] px-7 py-3 text-base font-semibold text-[#FFFFFF] shadow-sm transition-colors hover:bg-[#075B32]"
             >
               <MapPin className="h-5 w-5 text-[#FFD34E]" />

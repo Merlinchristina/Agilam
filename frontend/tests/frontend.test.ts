@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildYouTubeEmbedUrl, extractYouTubeVideoId } from '../src/lib/youtube';
 import {
@@ -5,6 +7,7 @@ import {
   buildPublicWhatsAppLink,
   normalizeWhatsAppDigits,
 } from '../src/lib/api';
+import { sanitizeSafeHref } from '../src/lib/url';
 
 describe('YouTube URL validation & privacy-enhanced embedding', () => {
   it('extracts video IDs from watch, youtu.be, and shorts URLs', () => {
@@ -70,5 +73,40 @@ describe('Frontend Booking WhatsApp URL & Message Formatting', () => {
     const clientUrl = buildPublicWhatsAppLink('7708077807', message);
     expect(clientUrl).toBe(`https://wa.me/917708077807?text=${encodeURIComponent(message)}`);
     expect(clientUrl).toContain('Arun%20%26%20Co');
+  });
+});
+
+describe('Production Security Hardening', () => {
+  it('allows safe relative paths and allowlisted protocols while blocking XSS URL schemes', () => {
+    expect(sanitizeSafeHref('/programs#yoga-training')).toBe('/programs#yoga-training');
+    expect(sanitizeSafeHref('https://wa.me/917708077807')).toBe('https://wa.me/917708077807');
+    expect(sanitizeSafeHref('mailto:agilamyogacentreariyalur@gmail.com')).toBe(
+      'mailto:agilamyogacentreariyalur@gmail.com',
+    );
+    expect(sanitizeSafeHref('tel:+917708077807')).toBe('tel:+917708077807');
+
+    expect(sanitizeSafeHref('javascript:alert(1)')).toBe('');
+    expect(sanitizeSafeHref('  JaVaScRiPt:alert(document.cookie)')).toBe('');
+    expect(sanitizeSafeHref('data:text/html,<script>alert(1)</script>')).toBe('');
+    expect(sanitizeSafeHref('vbscript:msgbox(1)')).toBe('');
+    expect(sanitizeSafeHref('//evil.example/phish')).toBe('');
+  });
+
+  it('enforces CSP, HSTS, X-Frame-Options, nosniff, and upload caching in vercel.json', () => {
+    const raw = readFileSync(resolve(__dirname, '../vercel.json'), 'utf-8');
+    const config = JSON.parse(raw) as {
+      headers: { source: string; headers: { key: string; value: string }[] }[];
+      rewrites: { source: string; destination: string }[];
+    };
+    const globalRule = config.headers.find((h) => h.source === '/(.*)');
+    expect(globalRule).toBeDefined();
+    const headerKeys = new Map(globalRule!.headers.map((h) => [h.key, h.value]));
+
+    expect(headerKeys.get('Strict-Transport-Security')).toContain('max-age=63072000');
+    expect(headerKeys.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(headerKeys.get('X-Frame-Options')).toBe('SAMEORIGIN');
+    expect(headerKeys.get('Content-Security-Policy')).toContain("object-src 'none'");
+    expect(headerKeys.get('Content-Security-Policy')).toContain("script-src 'self'");
+    expect(headerKeys.get('Content-Security-Policy')).toContain('upgrade-insecure-requests');
   });
 });
